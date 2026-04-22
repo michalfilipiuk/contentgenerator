@@ -40,9 +40,7 @@ const PROMPTS: Record<string, string> = {
     "name": "Company or brand name",
     "domain": "company.com",
     "visibility": 66.2,
-    "visibilityChange": -4.3,
-    "position": 1.6,
-    "positionChange": -0.1
+    "position": 1.6
   }
 ]
 
@@ -51,9 +49,7 @@ Rules:
 - "name" is the company/brand name (string)
 - "domain" is the company's primary website domain (e.g. "jetblue.com", "delta.com"). Use your knowledge to determine the correct domain.
 - "visibility" is the visibility percentage value (number, no % sign)
-- "visibilityChange" is the change value shown next to visibility (positive or negative number)
 - "position" is the position value (number)
-- "positionChange" is the change value shown next to position (positive or negative number)
 - Include ALL rows from the table
 - Return ONLY the JSON array, no explanation`,
 
@@ -113,9 +109,9 @@ const TEMPLATE_ICONS: Record<TemplateType, React.ComponentType<{ className?: str
 const DEFAULT_RANKING_DATA: RankingData = {
   title: "Title",
   items: [
-    { rank: 1, name: "JetBlue", domain: "jetblue.com", visibility: 66.2, visibilityChange: -4.3, position: 1.6, positionChange: -0.1 },
-    { rank: 2, name: "Delta Air Lines", domain: "delta.com", visibility: 35.0, visibilityChange: -5.0, position: 2.1, positionChange: -0.1 },
-    { rank: 3, name: "Alaska Airlines", domain: "alaskaair.com", visibility: 33.1, visibilityChange: 9.7, position: 2.6, positionChange: 0.2 },
+    { rank: 1, name: "JetBlue", domain: "jetblue.com", visibility: 66.2, position: 1.6 },
+    { rank: 2, name: "Delta Air Lines", domain: "delta.com", visibility: 35.0, position: 2.1 },
+    { rank: 3, name: "Alaska Airlines", domain: "alaskaair.com", visibility: 33.1, position: 2.6 },
   ],
 }
 
@@ -718,7 +714,7 @@ export default function EditorPage() {
               <div>
                 <p className="text-sm font-medium">Screenshot your data</p>
                 <p className="text-xs text-muted-foreground text-pretty mt-1">
-                  {template === "visibility-ranking" && "Take a screenshot of a ranking table that includes company names, visibility percentages with changes, and position values with changes."}
+                  {template === "visibility-ranking" && "Take a screenshot of a ranking table that includes company names, visibility percentages, and position values."}
                   {template === "top-domains" && "Take a screenshot of a domain ranking that shows website domains and their share percentages."}
                   {template === "chart" && "Take a screenshot of any line or bar chart. Make sure the legend, axis labels, and data points are clearly visible."}
                 </p>

@@ -45,38 +45,12 @@ const LOGOS: Record<BgColor, string> = {
 const DEFAULT_DATA: RankingData = {
   title: "Title",
   items: [
-    { rank: 1, name: "JetBlue", domain: "jetblue.com", visibility: 66.2, visibilityChange: -4.3, position: 1.6, positionChange: -0.1 },
-    { rank: 2, name: "Delta Air Lines", domain: "delta.com", visibility: 35.0, visibilityChange: -5.0, position: 2.1, positionChange: -0.1 },
-    { rank: 3, name: "Alaska Airlines", domain: "alaskaair.com", visibility: 33.1, visibilityChange: 9.7, position: 2.6, positionChange: 0.2 },
-    { rank: 4, name: "Southwest Airlines", domain: "southwest.com", visibility: 32.9, visibilityChange: -2.6, position: 2.4, positionChange: 0.2 },
-    { rank: 5, name: "American Airlines", domain: "aa.com", visibility: 25.0, visibilityChange: -2.2, position: 2.4, positionChange: 0.3 },
+    { rank: 1, name: "JetBlue", domain: "jetblue.com", visibility: 66.2, position: 1.6 },
+    { rank: 2, name: "Delta Air Lines", domain: "delta.com", visibility: 35.0, position: 2.1 },
+    { rank: 3, name: "Alaska Airlines", domain: "alaskaair.com", visibility: 33.1, position: 2.6 },
+    { rank: 4, name: "Southwest Airlines", domain: "southwest.com", visibility: 32.9, position: 2.4 },
+    { rank: 5, name: "American Airlines", domain: "aa.com", visibility: 25.0, position: 2.4 },
   ],
-}
-
-function ChangeIndicator({ value, suffix = "%", showSign = true }: { value: number; suffix?: string; showSign?: boolean }) {
-  const isPositive = value > 0
-  const isNeutral = value === 0
-  const color = isPositive ? "#16a34a" : isNeutral ? "#6b7280" : "#dc2626"
-  const bgColor = isPositive ? "#dcfce7" : isNeutral ? "#f3f4f6" : "#fee2e2"
-  const arrow = isPositive ? "\u2191" : isNeutral ? "" : "\u2193"
-  const sign = isPositive && showSign ? "+" : ""
-
-  return (
-    <span
-      style={{
-        color,
-        backgroundColor: bgColor,
-        padding: "2px 8px",
-        borderRadius: "4px",
-        fontSize: "0.75em",
-        fontWeight: 400,
-        marginLeft: "6px",
-        whiteSpace: "nowrap",
-      }}
-    >
-      {arrow} {sign}{Math.abs(value).toFixed(1)}{suffix}
-    </span>
-  )
 }
 
 export function RankingTable({
@@ -230,13 +204,11 @@ export function RankingTable({
                     })()}
                     <span style={{ fontWeight: 400, color: "#111827" }}>{item.name}</span>
                   </span>
-                  <span style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", fontVariantNumeric: "tabular-nums" }}>
-                    <strong style={{ color: "#111827" }}>{item.visibility.toFixed(1)}%</strong>
-                    <ChangeIndicator value={item.visibilityChange} />
+                  <span style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", fontVariantNumeric: "tabular-nums", color: "#111827" }}>
+                    {item.visibility.toFixed(1)}%
                   </span>
-                  <span style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", fontVariantNumeric: "tabular-nums" }}>
-                    <strong style={{ color: "#111827" }}>{item.position.toFixed(1)}</strong>
-                    <ChangeIndicator value={item.positionChange} suffix="" showSign={false} />
+                  <span style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", fontVariantNumeric: "tabular-nums", color: "#111827" }}>
+                    {item.position.toFixed(1)}
                   </span>
                 </div>
               ))}

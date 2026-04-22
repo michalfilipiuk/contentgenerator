@@ -4,9 +4,7 @@ export interface RankingItem {
   logo?: string
   domain?: string
   visibility: number
-  visibilityChange: number
   position: number
-  positionChange: number
 }
 
 export interface RankingData {
